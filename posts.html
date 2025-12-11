@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- HEADER -->
+    <header class="bg-blue-700 text-white p-4 text-center">
+        <h1 class="text-3xl font-bold">Post Data (API)</h1>
+        <p class="text-sm mt-1">Mengambil data dari JSONPlaceholder berdasarkan akhir NIM</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-3xl mx-auto mt-8 p-6 bg-white rounded-xl shadow">
+
+    
+        <!-- LOADING TEXT -->
+        <p id="loading" class="text-center text-gray-500">Loading data...</p>
+
+        <!-- CARD (data muncul di sini) -->
+        <div id="post-card" class="hidden bg-blue-50 border border-blue-200 p-6 rounded-xl shadow-md">
+            <p class="text-sm text-gray-600 mb-2">
+                <span class="font-semibold">Post ID:</span>
+                <span id="post-id"></span>
+            </p>
+
+            <h3 class="text-xl font-bold text-blue-800 mb-3" id="post-title"></h3>
+
+            <p class="text-gray-700 leading-relaxed" id="post-body"></p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-blue-700 text-white p-2 text-center mt-10">
+        estlina.biz.id © 2025
+    </footer>
+
+    <!-- FETCH API SCRIPT -->
+    <script>
+        const url = "https://jsonplaceholder.typicode.com/posts/19"; 
+        // Karena NIM kamu 2481019 → “19”
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                // Menghilangkan tulisan "loading"
+                document.getElementById("loading").classList.add("hidden");
+
+                // Menampilkan card data
+                document.getElementById("post-card").classList.remove("hidden");
+
+                // Memasukkan data ke HTML
+                document.getElementById("post-id").innerText = data.id;
+                document.getElementById("post-title").innerText = data.title;
+                document.getElementById("post-body").innerText = data.body;
+            })
+            .catch(error => {
+                document.getElementById("loading").innerText = "Failed to load data.";
+            });
+    </script>
+
+</body>
+</html>

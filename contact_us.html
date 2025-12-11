@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body clas="bg-gray-100">
+    <header class="bg-blue-700 text-white p-2 flex justify-between">
+
+        <h1 class="text-xl font-bold">contact_us</h1>
+            
+            <nav class="space-x-4">
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="contact_us.html">Contact</a>
+            <a href="posts.html" >Posts</a>
+            <a href="freepage.html" >Free</a>
+            </nav>
+    </header>
+
+    <main class="max-w-3xl max-auto bg-white p-6 mt-6 rounded-xl shadow">
+
+            <h2 class="text-2xl font-bold mb-4"> Student Registration Form</h2>
+            <h2 class="studentForm" novalidate class="space-y-4">
+                <form id="myForm " class="space-y-4">
+
+                    <input type="text" id="name" placeholder="Full Name" class="w-full p-3 border rounded focus:ring-2 focus:ring-blue-500"/>
+                    <input type="text" id="nim" placeholder="Student ID (NIM)" class="w-full p-3 border rounded focus:ring-2 focus:ring-blue-500"/>
+                    <input type="email" id="email" placeholder="Email" class="w-full p-3 border rounded focus:ring-2 focus:ring-blue-500"/>
+
+                    <select id="faculty" class="w-full p-3 border rounded focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Faculty</option>
+                        <option>Information Tecnology</option>
+                        <option>Accounting</option>
+                        <option>Nurse</option>
+                        <option>Farmasi</option>
+                        <option>Education</option>
+                        </select>
+
+                        <input type="date" id="dob" class="w-full p-3 border rounded"/>
+                    <div>
+                      <label><input type="radio" name="gender" value="Male"> Male
+                        </label>  
+                        <label class="ml-4"><input type="radio" name="gender" value="Female"> Female  </label>
+                    </div>
+                <textarea id="addreas" placeholder="Address" class="w-full p-3 border rounded"></textarea>
+                <input type="text" id="phone" placeholder="Phone Number" class="w-full p-3 border rounded"/>
+
+                <button type="submit" class="bg-blue-700 text-white px-6 py-3 rounded hover:bg-blue-800 transition">Submit</button>
+
+                    </form>
+                    <p id="successMsg" class="text-green-600 mt-4 hidden">Form submitted successfully!</p>
+    </main>
+
+        <script>
+        document.getElementById("myForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+                let name = document.getElementById("name").value.trim();
+                let nim = document.getElementById("nim").value.trim();
+                let email = document.getElementById("email").value.trim();
+                let faculty = document.getElementById("faculty").value;
+                let phone = document.getElementById("phone").value.trim();
+
+            if (!name || !nim || !email || !faculty || !phone) {
+                alert("Please fill all required fields!");
+                    return;
+                }
+
+            if (!email.includes("@")) {
+                alert("Invalid email format!");
+                    return;
+            }
+
+            if (isNaN(phone) || phone.length < 10) {
+                alert("Phone number must be numeric and at least 10 digits!");
+                    return;
+  }
+
+            document.getElementById("successMsg").classList.remove("hidden");
+            document.getElementById("myForm").reset();
+});
+</script>
+
+</body>
+</html>
+
+                
+
+                
