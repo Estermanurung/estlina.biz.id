@@ -12,15 +12,30 @@
     <!-- HEADER -->
     <header class="bg-blue-700 text-white p-4 text-center">
         <h1 class="text-3xl font-bold">Post Data (API)</h1>
-        <p class="text-sm mt-1">Mengambil data dari JSONPlaceholder berdasarkan akhir NIM</p>
+        <p class="text-sm mt-1">Cari Posts berdasarkan akhir NIM (1-100)</p>
     </header>
 
     <!-- MAIN CONTENT -->
     <main class="max-w-3xl mx-auto mt-8 p-6 bg-white rounded-xl shadow">
 
+            <div class="flex gap-3 mb mb-5">
+                <input 
+                id="search-input"
+                type="number"
+                placeholder="Masukkan Post ID"
+                class="flex-1 border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+            <button
+            id="search-btn"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-semibold">
+        Search 
+    </button>
+            </div>  
+
     
         <!-- LOADING TEXT -->
         <p id="loading" class="text-center text-gray-500">Loading data...</p>
+
+        <p id="error" class="text-center text-red-500 hidden">Data Tidak ditemukan</p>
 
         <!-- CARD (data muncul di sini) -->
         <div id="post-card" class="hidden bg-blue-50 border border-blue-200 p-6 rounded-xl shadow-md">
@@ -40,19 +55,39 @@
         estlina.biz.id © 2025
     </footer>
 
-    <!-- FETCH API SCRIPT -->
     <script>
-        const url = "https://jsonplaceholder.typicode.com/posts/19"; 
-        // Karena NIM kamu 2481019 → “19”
+        const input = document.getElementById("search-input");
+        const button = document.getElementById("search-btn");
 
-        fetch(url)
+        const loading = document.getElementById("loading");
+        const errorMsg = document.getElementById("error");
+        const card = document.getElementById("post-card");
+
+        button.addEventListener("click", () => {
+            const id = input.value.trim();
+
+            if (id === "" || id < 1 || id > 100) {
+                errorMsg.textContent = "Masukkan ID 1 - 100";
+                errorMsg.classList.remove("hidden");
+                card.classList.add("hidden");
+                return;
+            }
+
+        loading.classList.remove("hidden");
+        errorMsg.classList.add("hidden");
+        card.classList.add("hidden");
+
+        fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
             .then(response => response.json())
             .then(data => {
-                // Menghilangkan tulisan "loading"
-                document.getElementById("loading").classList.add("hidden");
+                loading.classList.add("hidden");
 
-                // Menampilkan card data
-                document.getElementById("post-card").classList.remove("hidden");
+               if(!data.id) {
+                errorMsg.classList.remove("hidden");
+                return;
+               }
+
+                card.classList.remove("hidden");
 
                 // Memasukkan data ke HTML
                 document.getElementById("post-id").innerText = data.id;
@@ -60,8 +95,11 @@
                 document.getElementById("post-body").innerText = data.body;
             })
             .catch(error => {
-                document.getElementById("loading").innerText = "Failed to load data.";
+                loading.classList.add("hidden");
+                errorMsg.classList.remove("hidden");
             });
+        });
+
     </script>
 
 </body>

@@ -1,0 +1,14 @@
+Final Project – Responsive Website with Tailwind CSS
+
+Nama: (Ester Manurung)
+NIM: 2481019
+Kelas: Pemrograman Web I
+
+GitHub Repository:
+https://github.com/username/finalprojectweb1-tailwind-2025
+
+Live URL (Vercel):
+https://nama-project.vercel.app
+
+Custom Domain:
+https://estlina.biz.od
